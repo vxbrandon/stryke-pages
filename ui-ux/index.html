@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STRYKE UI/UX summary</title><style>
+:root{color-scheme:light dark;--bg:#f6f5f1;--fg:#1b1c1a;--mut:#63665f;--line:#d9d7cf;--card:#fff;--ok:#1d6b3a;--miss:#9a5a00}
+@media(prefers-color-scheme:dark){:root{--bg:#121311;--fg:#ecebe6;--mut:#a3a69d;--line:#2d2f2a;--card:#1a1c19;--ok:#7fd49b;--miss:#f0b860}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:32px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:21px;margin:44px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:26px 0 6px}
+p{margin:8px 0}
+.date{color:var(--mut);font-size:14px}
+.lead{font-size:18px;margin-top:14px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:13px}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ok{color:var(--ok);font-weight:600}.miss{color:var(--miss);font-weight:600}
+.wrap{overflow-x:auto}
+figure{margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px}
+figure img{display:block;width:100%;height:auto;border-radius:4px}
+figcaption{color:var(--mut);font-size:13px;padding:6px 2px 0}
+ul,ol{padding-left:22px;margin:8px 0}li{margin:4px 0}
+.still{color:var(--mut)}
+a{color:inherit}
+</style></head><body><main>
+<h1>STRYKE UI/UX summary</h1>
+<div class="date">28 December 2026</div>
+<p class="lead">Five screens were redesigned on 23 and 24 November 2026. Home and Compare reached the 4.0 bar. Records, Setup and Shot detail stopped at 3.8. Nothing is merged, and no design work has run since 25 November, because four questions are waiting on you.</p>
+
+<h2>Scores</h2>
+<p>Each screen was scored 1 to 5 by a blind panel of three critics, before and after. The bar is a mean of 4.0 with no blocking failure in honesty, design-system rules or accessibility.</p>
+<div class="wrap"><table>
+<tr><th>Screen</th><th>Before</th><th>After</th><th>Bar (4.0)</th><th>What holds it back</th></tr>
+<tr><td>Home</td><td class="n">3.0</td><td class="n">4.0</td><td class="ok">Met</td><td>Nothing blocking</td></tr>
+<tr><td>Compare</td><td class="n">3.0</td><td class="n">4.0</td><td class="ok">Met, narrowly</td><td>One critic score lower would make it 3.8</td></tr>
+<tr><td>Records</td><td class="n">2.8</td><td class="n">3.8</td><td class="miss">Missed</td><td>The words “측정 안 됨 / Not measured” on a refused shot</td></tr>
+<tr><td>Setup</td><td class="n">2.0</td><td class="n">3.8</td><td class="miss">Missed</td><td>Craft scored 3: the answer card floats between two empty bands</td></tr>
+<tr><td>Shot detail</td><td class="n">2.6</td><td class="n">3.8</td><td class="miss">Missed</td><td>Craft scored 3: the bottom dock cuts a line of text</td></tr>
+</table></div>
+<p>No blocking failure is left on any screen. Two were fixed along the way: Setup failed accessibility, and Shot detail failed honesty because a caption called an estimate “measured”.</p>
+<p>The 3D picture was scored apart from the layout, from simulator frames: Shot detail 3 of 5, Compare 2 of 5.</p>
+
+<h2>Where it started</h2>
+<figure><a href="img/baseline-baseline-1.png"><img loading="lazy" alt="Baseline, before any design round (sheet 1)." src="img/baseline-baseline-1.png"></a><figcaption>Baseline, before any design round (sheet 1).</figcaption></figure>
+<figure><a href="img/baseline-baseline-2.png"><img loading="lazy" alt="Baseline (sheet 2)." src="img/baseline-baseline-2.png"></a><figcaption>Baseline (sheet 2).</figcaption></figure>
+
+<h2>Home and Records</h2>
+<p><b>Home</b> now gives one answer: the latest shot. History moved to Records, and test data carries one “Test” tag in one form.</p>
+<p class="still">Still wrong: the lower half is empty, and the player's history is not on Home at all. Whether Home shows any history is your call.</p>
+<p><b>Records</b> owns the history, with one answer at the top.</p>
+<p class="still">Still wrong: every critic in every run marked down “측정 안 됨 / Not measured”, because the app only estimates. The suggested replacement is “추정 못 함 / Couldn't estimate”. The word is used across the app, so changing it is your call.</p>
+<figure><a href="img/home-records-look.png"><img loading="lazy" alt="Home and Records: before and after." src="img/home-records-look.png"></a><figcaption>Home and Records: before and after.</figcaption></figure>
+<figure><a href="img/home-records-walk.png"><img loading="lazy" alt="Home and Records: walk through the states." src="img/home-records-walk.png"></a><figcaption>Home and Records: walk through the states.</figcaption></figure>
+
+<h2>Setup</h2>
+<p>The screen now answers “can I record now?” in one line, and VoiceOver reads the same answer. On an iPhone, nothing changes in normal use; only the storage-failure message is new.</p>
+<p class="still">The 2.0 to 3.8 score was taken on the no-camera screen, which exists only in the web build and the simulator. Still wrong there: no way forward from that state, and the answer's type is too small.</p>
+<figure><a href="img/setup-look.png"><img loading="lazy" alt="Setup: before and after." src="img/setup-look.png"></a><figcaption>Setup: before and after.</figcaption></figure>
+<figure><a href="img/setup-walk.png"><img loading="lazy" alt="Setup: walk through the states." src="img/setup-walk.png"></a><figcaption>Setup: walk through the states.</figcaption></figure>
+
+<h2>Shot detail and Compare</h2>
+<p><b>Shot detail.</b> The verdict is the largest thing on the screen. A refused shot shows its cause and no arc, and its empty band shrank from 58% of the screen to 26%. The weak caption now reads “Uncertain estimate”.</p>
+<p class="still">Still wrong: the bottom dock cuts a line of text on some sizes. The refused screen is 1 point over the 25% empty-band rule. At 320 px width and the largest text sizes, two words run past the margin.</p>
+<p><b>Compare.</b> A large verdict says which shot was better, or that the two cannot be told apart.</p>
+<p class="still">Still wrong: nothing says which path belongs to which shot, and only one of its states was designed. Empty, refused, checking and error are not.</p>
+<p>A review of the Shot and Compare code found four bugs. All four are fixed. The worst showed a failed upload as a refused shot.</p>
+<figure><a href="img/shot-compare-look.png"><img loading="lazy" alt="Shot detail and Compare: before and after." src="img/shot-compare-look.png"></a><figcaption>Shot detail and Compare: before and after.</figcaption></figure>
+<figure><a href="img/shot-compare-walk.png"><img loading="lazy" alt="Shot detail and Compare: walk through the states." src="img/shot-compare-walk.png"></a><figcaption>Shot detail and Compare: walk through the states.</figcaption></figure>
+
+<h2>The 3D look</h2>
+<p>The new look for the goal, pitch and ball paths beat the old one 13 to 0 in a blind panel. You made it the default, with the fixed black-panel ball. It is in the design branches. Three things are open:</p>
+<ul>
+<li>The paths are faint against the pitch markings, and the weak and previous-best paths almost vanish.</li>
+<li>The pitch lines shimmer between captures.</li>
+<li>The frame-rate check on the iPhone 14 Plus has not run. It needs the phone on a cable or the same Wi-Fi.</li>
+</ul>
+<figure><a href="img/shot-compare-3d.png"><img loading="lazy" alt="The 3D look inside Shot detail and Compare (simulator frames)." src="img/shot-compare-3d.png"></a><figcaption>The 3D look inside Shot detail and Compare (simulator frames).</figcaption></figure>
+
+<h2>Wording rules, enforced by tests</h2>
+<ul>
+<li>Every number is “Estimated / 추정”. The app never says “measured” or “confidence”.</li>
+<li>A refused shot shows why, and draws no arc.</li>
+<li>Test data is tagged “Test”, to the eye and to VoiceOver.</li>
+<li>No real player's name appears.</li>
+<li>The iPhone app is locked to dark appearance. Light exists only in the web build.</li>
+</ul>
+
+<h2>Decisions waiting on you</h2>
+<p>These four questions are open on the design item in Orca. The next design round starts when the first two are answered.</p>
+<ol>
+<li>Are Shot detail and Compare better than before?</li>
+<li>What should the next round work on? I recommend brighter 3D paths plus Shot detail's last fixes.</li>
+<li>Are Home and Records better than before? You said earlier you could not see these screens; they are pictured above.</li>
+<li>Who is in the indoor clip? It decides whether the clip may appear in design frames.</li>
+</ol>
+
+<h2>Pull requests</h2>
+<p>All design work sits in seven draft pull requests in vxbrandon/stryke, stacked in this order. None is merged; merging needs your yes.</p>
+<div class="wrap"><table>
+<tr><th>PR</th><th>What it holds</th></tr>
+<tr><td><a href="https://github.com/vxbrandon/stryke/pull/5">#5</a></td><td>Tooling for the design rounds</td></tr>
+<tr><td><a href="https://github.com/vxbrandon/stryke/pull/6">#6</a></td><td>Honesty fixes: no “measured” on refused sheets, a real refusal cause, no real-player name</td></tr>
+<tr><td><a href="https://github.com/vxbrandon/stryke/pull/9">#9</a></td><td>Baseline frames and the second honesty batch</td></tr>
+<tr><td><a href="https://github.com/vxbrandon/stryke/pull/10">#10</a></td><td>Home and Records</td></tr>
+<tr><td><a href="https://github.com/vxbrandon/stryke/pull/11">#11</a></td><td>Setup</td></tr>
+<tr><td><a href="https://github.com/vxbrandon/stryke/pull/12">#12</a></td><td>The new 3D look and the ball fix, merged into the design stack</td></tr>
+<tr><td><a href="https://github.com/vxbrandon/stryke/pull/13">#13</a></td><td>Shot detail and Compare</td></tr>
+</table></div>
+<p>Two related drafts sit outside the stack: <a href="https://github.com/vxbrandon/stryke/pull/3">#3</a> holds the 3D look itself, and <a href="https://github.com/vxbrandon/stryke/pull/8">#8</a> brings the honesty fixes to the dev branch and is ready for your merge decision.</p>
+</main></body></html>
